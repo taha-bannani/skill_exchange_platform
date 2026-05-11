@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Exchange - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0e27;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .particle {
+            position: absolute; width: 4px; height: 4px;
+            background: rgba(0, 212, 255, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        .grid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .login-container {
+            position: relative; z-index: 10;
+            width: 420px;
+            padding: 40px;
+            background: rgba(10, 14, 39, 0.9);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.1), inset 0 0 40px rgba(0, 212, 255, 0.05);
+        }
+        .login-container::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7, #00d4ff, #7b2ff7);
+            border-radius: 22px; z-index: -1;
+            opacity: 0.5;
+            animation: hologramBorder 3s linear infinite;
+            background-size: 400% 400%;
+        }
+        @keyframes hologramBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .logo { text-align: center; margin-bottom: 30px; }
+        .logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem; font-weight: 900;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7, #00d4ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            letter-spacing: 3px;
+        }
+        .logo p { color: rgba(0, 212, 255, 0.7); font-size: 0.9rem; margin-top: 5px; text-transform: uppercase; letter-spacing: 5px; }
+        .tabs { display: flex; margin-bottom: 30px; border-bottom: 1px solid rgba(0, 212, 255, 0.2); }
+        .tab { flex: 1; padding: 12px; text-align: center; color: rgba(255,255,255,0.5); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.3s; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+        .tab.active { color: #00d4ff; border-bottom-color: #00d4ff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+        .tab:hover { color: #00d4ff; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: rgba(0, 212, 255, 0.8); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 14px 18px;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px; color: #fff; font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem; transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+            background: rgba(0, 212, 255, 0.1);
+        }
+        .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+        .btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            border: none; border-radius: 10px; color: #fff;
+            font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 3px;
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::before { left: 100%; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4); }
+        .hidden { display: none !important; }
+        .alert { padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; display: none; }
+        .alert.error { background: rgba(255, 50, 50, 0.1); border: 1px solid rgba(255, 50, 50, 0.3); color: #ff4444; }
+        .alert.success { background: rgba(0, 255, 100, 0.1); border: 1px solid rgba(0, 255, 100, 0.3); color: #00ff64; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="login-container">
+        <div class="logo">
+            <h1>SKILL EXCHANGE</h1>
+            <p>Trade Knowledge • Grow Together</p>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('login')">Login</div>
+            <div class="tab" onclick="switchTab('register')">Register</div>
+        </div>
+        
+        <div id="alert" class="alert"></div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            <div class="form-group">
+                <label>Account Type</label>
+                <select id="loginType">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Access System</button>
+        </form>
+        
+        <form id="registerForm" class="hidden">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="regUsername" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="regFullName" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="Your email address" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label>Bio</label>
+                <textarea id="regBio" rows="2" placeholder="Tell us about yourself"></textarea>
+            </div>
+            <button type="submit" class="btn">Create Account</button>
+        </form>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8090/api';  // CHANGED FROM 8080 TO 8090
+
+        for(let i=0; i<50; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 15 + 's';
+            p.style.animationDuration = (10 + Math.random() * 20) + 's';
+            document.getElementById('particles').appendChild(p);
+        }
+        
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+            document.getElementById('alert').style.display = 'none';
+        }
+        
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message; alert.className = 'alert ' + type;
+            alert.style.display = 'block';
+            setTimeout(() => alert.style.display = 'none', 5000);
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('loginEmail').value,
+                        password: document.getElementById('loginPassword').value,
+                        type: document.getElementById('loginType').value
+                    })
+                });
+                const data = await res.json();
+                if(data.success) {
+                    localStorage.setItem('token', data.data.token);
+                    localStorage.setItem('userType', data.data.userType);
+                    localStorage.setItem('userId', data.data.userId);
+                    showAlert('Login successful! Redirecting...', 'success');
+                    setTimeout(() => window.location.href = data.data.userType === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html', 1000);
+                } else {
+                    showAlert(data.error || 'Login failed', 'error');
+                }
+            } catch(err) { showAlert('Connection error - Is server running?', 'error'); }
+        });
+        
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('regUsername').value,
+                        fullName: document.getElementById('regFullName').value,
+                        email: document.getElementById('regEmail').value,
+                        password: document.getElementById('regPassword').value,
+                        bio: document.getElementById('regBio').value
+                    })
+                });
+                const data = await res.json();
+                if(data.success) {
+                    showAlert('Registration successful! Please login.', 'success');
+                    switchTab('login');
+                } else {
+                    showAlert(data.error || 'Registration failed', 'error');
+                }
+            } catch(err) { showAlert('Connection error', 'error'); }
+        });
+    </script>
+</body>
+</html>
